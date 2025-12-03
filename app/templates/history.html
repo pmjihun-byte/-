@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} 역사{% endblock %}
+{% block content %}
+<section>
+    <h1>수정 기록 · {{ page.title }}</h1>
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>버전</th>
+                <th>작성자</th>
+                <th>요약</th>
+                <th>시간</th>
+                <th>동작</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for revision in revisions %}
+            <tr>
+                <td>{{ revision.version }}</td>
+                <td>{{ revision.author }}</td>
+                <td>{{ revision.summary or '—' }}</td>
+                <td>{{ revision.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="actions">
+                    <a href="/pages/{{ page.slug }}?revision_id={{ revision.id }}">보기</a>
+                    <form action="/pages/{{ page.slug }}/restore/{{ revision.id }}" method="post">
+                        <button type="submit">이 버전으로</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">아직 리비전이 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

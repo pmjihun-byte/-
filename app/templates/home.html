@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}나무 위키 홈{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>나만의 나무 위키</h1>
+    <p>빠르게 페이지를 만들고 수정하며 당신만의 지식 저장소를 구축하세요.</p>
+    <a class="btn" href="/pages/new">첫 문서 만들기</a>
+</section>
+<section class="stats">
+    <div>
+        <span class="stat-value">{{ stats.page_count }}</span>
+        <span class="stat-label">전체 문서</span>
+    </div>
+    <div>
+        <span class="stat-value">{{ stats.revision_count }}</span>
+        <span class="stat-label">수정 기록</span>
+    </div>
+</section>
+<section>
+    <h2>최근 수정된 문서</h2>
+    <ul class="page-list">
+        {% for page in recent_pages %}
+            <li>
+                <a href="/pages/{{ page.slug }}">{{ page.title }}</a>
+                <span class="meta">{{ page.updated_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            </li>
+        {% else %}
+            <li>아직 생성된 문서가 없습니다.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
