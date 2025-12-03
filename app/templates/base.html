@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}나만의 나무 위키{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand">나무 위키</a>
+        <nav class="header-nav">
+            <a href="/pages/new">새 문서</a>
+            <form action="/search" method="get" class="search-form">
+                <input type="text" name="q" placeholder="검색" value="{{ query if query else '' }}" />
+            </form>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <div class="container">
+        <p>나무 위키 스타일 개인 위키 · FastAPI + SQLite</p>
+    </div>
+</footer>
+</body>
+</html>

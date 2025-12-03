@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}검색{% endblock %}
+{% block content %}
+<section>
+    <h1>검색 결과</h1>
+    <form class="search-form" action="/search" method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="검색어" />
+        <button class="btn" type="submit">검색</button>
+    </form>
+    <ul class="page-list search-results">
+        {% for page in results %}
+            <li>
+                <a href="/pages/{{ page.slug }}">{{ page.title }}</a>
+                <span class="meta">{{ page.summary or '설명 없음' }}</span>
+            </li>
+        {% else %}
+            <li>검색 결과가 없습니다.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

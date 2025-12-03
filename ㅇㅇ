@@ -1,18 +1,29 @@
-# Temp Project for Cursor
+# 나만의 나무 위키
 
-이 레포지토리는 Cursor를 사용하기 위한 초기 파일입니다.
+FastAPI와 SQLite를 사용해 즉시 실행할 수 있는 개인용 나무 위키 클론입니다.
 
-## 목적
-- Cursor가 레포지토리를 인식하도록 최소 1개의 파일을 생성
-- 이후 실제 프로젝트 구조 및 코드를 이 파일을 기준으로 확장
+## 제공 기능
+- 마크다운 기반 문서 작성/수정 및 요약 기록
+- 한글 슬러그를 포함한 고유 URL 자동 생성
+- 전체 텍스트 검색과 최근 수정 문서 대시보드
+- 리비전 히스토리, 특정 버전 열람, 선택 버전으로 되돌리기
+- 반응형 레이아웃과 기본 나무 위키 분위기의 UI
 
-## 메모
-- 이 파일은 언제든지 수정하거나 삭제해도 됩니다.
-- 필요하다면 아래와 같이 간단한 테스트 코드를 추가해도 됩니다:
+## 기술 스택
+- FastAPI, SQLAlchemy, Jinja2
+- SQLite (로컬 파일 `wiki.db`)
+- markdown2, python-multipart
+- 순수 CSS (별도 빌드 스텝 없음)
 
-```python
-def main():
-    print("Hello, Cursor!")
+## 실행 방법
+1. `python -m venv .venv && source .venv/bin/activate`
+2. `pip install -r requirements.txt`
+3. `uvicorn app.main:app --reload`
+4. 브라우저에서 `http://127.0.0.1:8000` 접속
 
-if __name__ == "__main__":
-    main()
+## 주요 파일
+- `app/main.py` — FastAPI 라우트 및 템플릿 연결
+- `app/models.py` — 문서 및 리비전 ORM 모델
+- `app/templates/` — 기본, 상세, 편집, 검색, 히스토리 템플릿
+- `app/static/styles.css` — 전역 스타일
+- `requirements.txt` — 실행에 필요한 패키지 목록

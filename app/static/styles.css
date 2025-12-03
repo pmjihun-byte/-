@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Spoqa+Han+Sans+Neo:wght@400;500;700&display=swap');
+
+:root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --primary: #00a495;
+    --primary-dark: #008376;
+    --text: #1f2933;
+    --muted: #6b7b93;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Spoqa Han Sans Neo', 'Noto Sans KR', sans-serif;
+}
+
+.container {
+    width: min(960px, 90%);
+    margin: 0 auto;
+}
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-decoration: none;
+    color: var(--primary);
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: var(--text);
+}
+
+.search-form input {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+}
+
+main {
+    padding: 2rem 0 3rem;
+}
+
+.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    margin-top: 0;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stats div {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.page-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.page-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-list li a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.wiki-page header {
+    margin-bottom: 1rem;
+}
+
+.wiki-page .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.wiki-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.editor form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.editor input,
+.editor textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem;
+    font-family: inherit;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.history-table th,
+.history-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-table td.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.history-table form button {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+}
+
+.notification {
+    background: #fff4e5;
+    border: 1px solid #f4d7a7;
+    border-radius: 10px;
+    padding: 0.8rem;
+    margin-top: 1rem;
+}
+
+.empty-state,
+.editor,
+.wiki-page,
+section {
+    margin-bottom: 2rem;
+}
+
+.site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1rem 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 640px) {
+    .page-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+    }
+
+    .wiki-page .meta {
+        flex-direction: column;
+    }
+
+    .history-table td.actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
